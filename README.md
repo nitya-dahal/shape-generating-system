@@ -1,24 +1,5 @@
-### Copy-Paste Detailed `README.md`
-
-```markdown
-# Shape Generation System — x86 NASM Assembly & Python 3
-
-A dual-language command-line application developed for the **Integrated Computer Systems (ICS)** group coursework at Asia Pacific University (APU). This project implements an interactive ASCII **Shape Generation System** in both **32-bit x86 NASM Assembly** (interacting directly with the Linux kernel via `int 0x80` software interrupts) and **Python 3** to analyze hardware-level control, memory/register management, input validation, and development efficiency.
-
+# Shape Generation System — x86 NASM Assembly & Python
 ---
-
-## Table of Contents
-- [Overview](#overview)
-- [Supported Shapes & Rendering Logic](#supported-shapes--rendering-logic)
-- [Sample Console Output](#sample-console-output)
-- [Architecture & Low-Level Implementation (`shapes.asm`)](#architecture--low-level-implementation-shapesasm)
-- [High-Level Implementation (`ics.py`)](#high-level-implementation-icspy)
-- [Low-Level vs. High-Level Trade-Off Analysis](#low-level-vs-high-level-trade-off-analysis)
-- [Installation & Execution](#installation--execution)
-- [Repository Structure](#repository-structure)
-
----
-
 ## Overview
 
 The **Shape Generation System** provides an interactive menu loop where users select a geometric primitive, specify bounded single-digit dimensions (`1–9`), and render proportional ASCII shapes in real time. Building identical functionality across two opposite ends of the abstraction spectrum highlights how CPU registers, system calls, and memory buffers operate under the hood compared to modern interpreted languages.
@@ -105,59 +86,3 @@ The Python implementation mirrors the exact control flow and mathematical logic 
 * **Modular Input Helpers:** `read_single_menu_choice()` and `read_single_digit()` replicate the strict single-character validation and bounds checking (`1–9`) using Python string slicing and length checks.
 * **Enhanced Terminal UI:** Uses ANSI 256-color escape sequences (`\033[38;5;...m`) and Unicode box-drawing characters for visual hierarchy.
 * **Concise Grid Rendering:** Replaces manual register tracking and stack pushes with `range()` loops, string multiplication (`STAR * width`), and list comprehensions.
-
----
-
-## Low-Level vs. High-Level Trade-Off Analysis
-
-| Evaluation Criteria | x86 NASM Assembly (`shapes.asm`) | Python 3 (`ics.py`) |
-| --- | --- | --- |
-| **Code Size & Verbosity** | ~315 lines; every syscall, loop counter, and ASCII conversion requires explicit instructions. | ~115 lines; ~63% shorter with expressive, self-documenting syntax. |
-| **Hardware & Memory Control** | Direct control over CPU registers (`eax`–`edi`), stack frames, and exact byte allocations in `.bss`. | Abstracted away by the Python Virtual Machine (PVM), dynamic typing, and garbage collection. |
-| **I/O & Buffer Management** | Requires manual 2-byte reads and a dedicated `flush_input` loop to prevent `stdin` overflow. | `input()` automatically reads line-buffered strings and strips trailing newlines. |
-| **Execution Overhead** | Compiles to native machine code (~1–2 KB binary) with near-zero startup or runtime overhead. | Requires interpreter startup and bytecode evaluation, though negligible for interactive CLI I/O. |
-| **Maintainability & Portability** | Tied strictly to 32-bit x86 Linux (`int 0x80`); adding new shapes requires manual register allocation. | Runs unmodified across Windows, macOS, and Linux; trivial to extend or refactor. |
-
----
-
-## Installation & Execution
-
-### Running the x86 Assembly Version (`shapes.asm`)
-
-Requires a Linux environment (native Linux, WSL2, or a Linux container) with **NASM** and **GNU `ld**` installed:
-
-```bash
-# 1. Assemble the source code into a 32-bit ELF object file
-nasm -f elf32 shapes.asm -o shapes.o
-
-# 2. Link the object file into a standalone executable
-ld -m elf_i386 shapes.o -o shapes
-
-# 3. Run the application
-./shapes
-
-```
-
-### Running the Python Version (`ics.py`)
-
-Requires **Python 3.6+** (uses only the built-in `math` module):
-
-```bash
-python3 ics.py
-
-```
-
----
-
-## Repository Structure
-
-```text
-├── shapes.asm    # 32-bit x86 NASM Assembly source code (Linux int 0x80 syscalls)
-├── ics.py        # Python 3 equivalent implementation with ANSI terminal styling
-└── README.md     # Project documentation and architectural comparison
-
-```
-
-```[cite: 6, 7, 8]
-
-```
